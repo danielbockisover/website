@@ -7,12 +7,14 @@
     <meta name="description" content="Daniel Bock: music, books and games.">
     <meta name="theme-color" content="#111111">
 
+    <!-- connect early to the font and player servers, so both show up sooner -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://bandcamp.com">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 
     <style>
+        /* colours: background, text, and the lime used for the title and hovers */
         :root {
             --bg: #111;
             --text: #f2f2f2;
@@ -27,12 +29,13 @@
             color: var(--text);
             text-transform: uppercase;
             min-height: 100vh;
-            min-height: 100dvh;
+            min-height: 100dvh; /* phones: the real visible height, so the footer isn't hidden behind the address bar */
             padding: 3vw 4vw;
             display: flex;
             flex-direction: column;
         }
 
+        /* title and links share one size that scales with the window */
         main {
             font-size: clamp(2.5rem, 9vw, 7rem);
             line-height: 0.85;
@@ -61,6 +64,7 @@
             outline: none;
         }
 
+        /* Bandcamp player */
         .player {
             margin-top: 2.5rem;
             max-width: 420px;
@@ -93,6 +97,7 @@
             padding-top: 2rem;
         }
 
+        /* phones: one word per line, much bigger */
         @media (max-width: 600px) {
             main { font-size: 19vw; }
             h1 br { display: none; }
@@ -121,20 +126,23 @@
     <footer>&copy; Daniel Bock. // All rights reserved.</footer>
 
     <script>
+        // Bandcamp albums: [album ID, number of tracks]
+        // To add a release: on its Bandcamp page use Share/Embed, copy the album= number, add a line.
         const ALBUMS = [
-            [3079007523, 8],
-            [2268584670, 28],
-            [3436564497, 6],
-            [2459917166, 7],
-            [2018311468, 9],
-            [2219025674, 5],
-            [1669396196, 7],
-            [3722842825, 18],
-            [1426050510, 25]
+            [3079007523, 8],   // Taourirt
+            [2268584670, 28],  // SERPENT AT THE VERNISSAGE
+            [3436564497, 6],   // Wild Tangerines
+            [2459917166, 7],   // Benevolent Tourists
+            [2018311468, 9],   // Califauxnia
+            [2219025674, 5],   // Haunting By The Shore
+            [1669396196, 7],   // Summer on Alba Mons
+            [3722842825, 18],  // Unfocused
+            [1426050510, 25]   // The Darkest: Drafts 2008-2018
         ];
         const TOTAL = ALBUMS.reduce((sum, a) => sum + a[1], 0);
         const player = document.getElementById('bc-player');
 
+        // picks a random track; every track has the same chance, whichever album it's on
         function playRandom() {
             let pick = Math.floor(Math.random() * TOTAL);
             for (const [id, count] of ALBUMS) {
