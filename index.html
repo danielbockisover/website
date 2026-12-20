@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>daniel bock is over.</title>
+    <meta name="description" content="Daniel Bock: music, books and games.">
+    <meta name="theme-color" content="#111111">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://bandcamp.com">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 
     <style>
@@ -20,10 +23,11 @@
 
         body {
             font-family: 'Archivo Black', sans-serif;
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--text);
             text-transform: uppercase;
             min-height: 100vh;
+            min-height: 100dvh;
             padding: 3vw 4vw;
             display: flex;
             flex-direction: column;
@@ -42,17 +46,23 @@
             margin-bottom: 0.1em;
         }
 
-        nav p { margin: 0; }
-
-        nav a {
+        nav a,
+        .shuffle {
             color: var(--text);
             text-decoration: none;
             transition: color 0.15s ease;
         }
 
+        nav a:hover,
+        nav a:focus-visible,
+        .shuffle:hover,
+        .shuffle:focus-visible {
+            color: var(--accent);
+            outline: none;
+        }
+
         .player {
             margin-top: 2.5rem;
-            width: 100%;
             max-width: 420px;
         }
 
@@ -63,47 +73,29 @@
             display: block;
         }
 
+        .shuffle,
+        footer {
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
         .shuffle {
             font-family: inherit;
             text-transform: inherit;
-            font-size: 0.8rem;
-            letter-spacing: 0.05em;
             background: none;
             border: 0;
-            padding: 0;
             margin-top: 0.4rem;
             cursor: pointer;
-            color: var(--text);
-            transition: color 0.15s ease;
-        }
-
-        .shuffle:hover,
-        .shuffle:focus-visible {
-            color: var(--accent);
-            outline: none;
         }
 
         footer {
             margin-top: auto;
             padding-top: 2rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.05em;
-        }
-
-        nav a:hover,
-        nav a:focus-visible {
-            color: var(--accent);
-            outline: none;
         }
 
         @media (max-width: 600px) {
-            main {
-                font-size: 19vw;
-                line-height: 0.85;
-            }
-
+            main { font-size: 19vw; }
             h1 br { display: none; }
-
             h1 .w,
             nav a { display: block; }
         }
@@ -122,8 +114,8 @@
     </main>
 
     <div class="player">
-        <iframe id="bc-player" title="Daniel Bock on Bandcamp" seamless></iframe>
-        <button class="shuffle" type="button" onclick="playRandom()">Another one.</button>
+        <iframe id="bc-player" title="Daniel Bock on Bandcamp"></iframe>
+        <button class="shuffle" id="shuffle" type="button">Another one.</button>
     </div>
 
     <footer>&copy; Daniel Bock. // All rights reserved.</footer>
@@ -140,23 +132,21 @@
             [3722842825, 18],
             [1426050510, 25]
         ];
+        const TOTAL = ALBUMS.reduce((sum, a) => sum + a[1], 0);
+        const player = document.getElementById('bc-player');
 
         function playRandom() {
-            const total = ALBUMS.reduce((sum, a) => sum + a[1], 0);
-            let pick = Math.floor(Math.random() * total);
-
+            let pick = Math.floor(Math.random() * TOTAL);
             for (const [id, count] of ALBUMS) {
                 if (pick < count) {
-                    document.getElementById('bc-player').src =
-                        'https://bandcamp.com/EmbeddedPlayer/album=' + id +
-                        '/size=small/bgcol=111111/linkcol=c6ff00/t=' + (pick + 1) +
-                        '/transparent=true/';
+                    player.src = `https://bandcamp.com/EmbeddedPlayer/album=${id}/size=small/bgcol=111111/linkcol=c6ff00/t=${pick + 1}/transparent=true/`;
                     return;
                 }
                 pick -= count;
             }
         }
 
+        document.getElementById('shuffle').addEventListener('click', playRandom);
         playRandom();
     </script>
 
