@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>daniel bock is over.</title>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
@@ -31,7 +30,6 @@
         }
 
         main {
-            /* One size for everything, scales with the window */
             font-size: clamp(2.5rem, 9vw, 7rem);
             line-height: 0.85;
             letter-spacing: 0.01em;
@@ -52,7 +50,6 @@
             transition: color 0.15s ease;
         }
 
-        /* Music player */
         .player {
             margin-top: 2.5rem;
             width: 100%;
@@ -99,7 +96,6 @@
             outline: none;
         }
 
-        /* Phones: one word per line, much bigger text */
         @media (max-width: 600px) {
             main {
                 font-size: 19vw;
@@ -133,23 +129,19 @@
     <footer>&copy; Daniel Bock. // All rights reserved.</footer>
 
     <script>
-        // Your Bandcamp albums: [album ID, number of tracks]
-        // To add a new release: open its Bandcamp page, Share/Embed,
-        // copy the album= number from the embed code, and add a line here.
         const ALBUMS = [
-            [3079007523, 8],   // Taourirt
-            [2268584670, 28],  // SERPENT AT THE VERNISSAGE
-            [3436564497, 6],   // Wild Tangerines
-            [2459917166, 7],   // Benevolent Tourists
-            [2018311468, 9],   // Califauxnia
-            [2219025674, 5],   // Haunting By The Shore
-            [1669396196, 7],   // Summer on Alba Mons
-            [3722842825, 18],  // Unfocused
-            [1426050510, 25]   // The Darkest: Drafts 2008-2018
+            [3079007523, 8],
+            [2268584670, 28],
+            [3436564497, 6],
+            [2459917166, 7],
+            [2018311468, 9],
+            [2219025674, 5],
+            [1669396196, 7],
+            [3722842825, 18],
+            [1426050510, 25]
         ];
 
         function playRandom() {
-            // Every track has the same chance, no matter which album it's on
             const total = ALBUMS.reduce((sum, a) => sum + a[1], 0);
             let pick = Math.floor(Math.random() * total);
 
